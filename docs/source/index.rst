@@ -22,9 +22,9 @@ What is QBlocker
 Download
 ########
 
-| QBlocker v0.22:
+| QBlocker v0.2.3:
 | https://sanislovart.gumroad.com/l/uubjq
-| https://blendermarket.com/products/qblocker
+| https://superhivemarket.com/products/qblocker
 
 | QBlocker free v0.1.7:
 | https://sanislovart.gumroad.com/l/gOEV

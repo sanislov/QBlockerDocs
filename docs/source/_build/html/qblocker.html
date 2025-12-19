@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qblocker 0.2.2 &mdash; QBlocker 0.2.2 documentation</title>
+  <title>Qblocker 0.2.3 &mdash; QBlocker 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=bb2faaec" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
@@ -44,7 +44,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Qblocker 0.2.2</a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Qblocker 0.2.3</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="qblocker_changelog.html">Changelog</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#preferences">Preferences</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#general-settings">General settings</a></li>
@@ -53,7 +53,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#snap-settings">Snap Settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#object-settings">Object settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#set-origin-settings">Set Origin settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#key-settings-wip">Key settings (WIP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-settings">Key settings</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#where-to-find">Where to find</a></li>
@@ -85,9 +85,23 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#convert-to-qobject">Convert to QObject</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#parametric-objects">Parametric Objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parametric-objects">Parametric Objects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#object-parameters">Object parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cube">Cube</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cylinder-disk">Cylinder / Disk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tube-ring">Tube / Ring</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cone">Cone</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capsule">Capsule</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sphere">Sphere</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spherecube">SphereCube</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyramid">Pyramid</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#slice-parameter">Slice parameter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#set-qobject-origin">Set QObject origin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#visual-helpers">Visual helpers</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="qblocker_free.html">QBlocker free v0.1.7</a></li>
@@ -107,7 +121,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Qblocker 0.2.2</li>
+      <li class="breadcrumb-item active">Qblocker 0.2.3</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -116,8 +130,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="qblocker-0-2-2">
-<h1>Qblocker 0.2.2<a class="headerlink" href="#qblocker-0-2-2" title="Link to this heading"></a></h1>
+  <section id="qblocker-0-2-3">
+<h1>Qblocker 0.2.3<a class="headerlink" href="#qblocker-0-2-3" title="Link to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Changelog</span></p>
 <ul>
@@ -130,59 +144,75 @@
 <h3>General settings<a class="headerlink" href="#general-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong>Active mouse button:</strong> Select your preferred mouse button.</p></li>
-<li><p><strong>Show hep text:</strong> Turn off and on the help section.</p></li>
-<li><p><strong>Show parameters at cursor:</strong> Turn off and on the tool settings.</p></li>
-<li><p><strong>Show orientation axis:</strong> Hide axis from view when moving mouse.</p></li>
-<li><p><strong>UI scale:</strong> Relative scale of the UI elements in the addon.</p></li>
-<li><p><strong>Help offset:</strong> Change the gap between the help text and the edge of the viewport.</p></li>
-<li><p><strong>Colors:</strong> All tool text-related colors.</p></li>
+<li><p><strong>Show help text:</strong> Turn off and on the help section.</p></li>
+<li><p><strong>Show parameters at cursor:</strong> Toggle tool parameters display at the mouse cursor.</p></li>
+<li><p><strong>Show orientation axis:</strong> Show or hide the orientation axis while moving the mouse.</p></li>
+<li><p><strong>UI scale:</strong> Adjust the relative scale of addon UI elements.</p></li>
+<li><p><strong>Help offset:</strong> Set the distance between help text and the viewport edge.</p></li>
+<li><p><strong>Colors:</strong> Customize the colors used for tool text.</p></li>
 </ul>
+<a class="reference internal image-reference" href="_images/img_preferences_general.png"><img alt="_images/img_preferences_general.png" src="_images/img_preferences_general.png" style="width: 480px;" />
+</a>
 </section>
 <section id="raycast-settings">
 <h3>RayCast settings<a class="headerlink" href="#raycast-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><strong>Hit settings:</strong> Default value for hit filter.</p></li>
-<li><p><strong>Ignore Wire and Bounds objects:</strong> Exclude object from the raycast if the viewport display is “Wire” or “Bounds”.</p></li>
+<li><p><strong>Hit settings:</strong> Set the default filter for raycast hits.</p></li>
+<li><p><strong>Ignore Wire and Bounds objects:</strong> Exclude objects shown as “Wire” or “Bounds” from raycasts.</p></li>
 </ul>
+<a class="reference internal image-reference" href="_images/img_preferences_raycast.png"><img alt="_images/img_preferences_raycast.png" src="_images/img_preferences_raycast.png" style="width: 480px;" />
+</a>
 </section>
 <section id="working-plane-settings">
 <h3>Working Plane settings<a class="headerlink" href="#working-plane-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><strong>Grid lines color:</strong> The color of the working plane grid.</p></li>
-<li><p><strong>X axis color:</strong> The color of the X axis.</p></li>
-<li><p><strong>Y axis color:</strong> The color of the y axis.</p></li>
-<li><p><strong>Fade distance:</strong> The distance between the mouse position and the edge of the faded grid.</p></li>
-<li><p><strong>Line width:</strong> The width of the grid lines.</p></li>
-<li><p><strong>Align 3D cursor:</strong> Align the 3d cursor together with the Working Plane.</p></li>
+<li><p><strong>Grid lines color:</strong> Color of the working plane grid.</p></li>
+<li><p><strong>X axis color:</strong> Color of the X axis.</p></li>
+<li><p><strong>Y axis color:</strong> Color of the Y axis.</p></li>
+<li><p><strong>Fade distance:</strong> Set how far the grid fades from the mouse position.</p></li>
+<li><p><strong>Line width:</strong> Set grid line thickness.</p></li>
+<li><p><strong>Align 3D cursor:</strong> Optionally align the 3D cursor to the working plane center.</p></li>
 </ul>
+<a class="reference internal image-reference" href="_images/img_preferences_wplane.png"><img alt="_images/img_preferences_wplane.png" src="_images/img_preferences_wplane.png" style="width: 480px;" />
+</a>
 </section>
 <section id="snap-settings">
 <h3>Snap Settings<a class="headerlink" href="#snap-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><strong>Turn off snapping in height stage:</strong> When start to pull the object height, the snap will be turned off.</p></li>
-<li><p><strong>Snap Distance:</strong> Set the minimum distance to snap a point.</p></li>
-<li><p><strong>Dot size factor:</strong> The relative size of the default snap dot size.</p></li>
-<li><p><strong>Colors:</strong> All the snap tool-related colors.</p></li>
+<li><p><strong>Turn off snapping in height stage:</strong> Disable snapping when adjusting object height.</p></li>
+<li><p><strong>Snap Distance:</strong> Minimum distance for snapping to occur.</p></li>
+<li><p><strong>Dot size factor:</strong> Adjust the size of snap dots.</p></li>
+<li><p><strong>Colors:</strong> Customize colors for snap indicators.</p></li>
 </ul>
+<a class="reference internal image-reference" href="_images/img_preferences_snap.png"><img alt="_images/img_preferences_snap.png" src="_images/img_preferences_snap.png" style="width: 480px;" />
+</a>
 </section>
 <section id="object-settings">
 <h3>Object settings<a class="headerlink" href="#object-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><strong>Default segments:</strong> Set the segment count for cylinder and sphere.</p></li>
+<li><p><strong>Default segments:</strong> Set the default number of segments for cylindrical objects.</p></li>
 </ul>
+<a class="reference internal image-reference" href="_images/img_preferences_object.png"><img alt="_images/img_preferences_object.png" src="_images/img_preferences_object.png" style="width: 480px;" />
+</a>
 </section>
 <section id="set-origin-settings">
 <h3>Set Origin settings<a class="headerlink" href="#set-origin-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><strong>Colors:</strong> Set the colors of the different elements of the tool.</p></li>
-<li><p><strong>Base line width:</strong> Set the width of the line rectangle in the viewport.</p></li>
-<li><p><strong>Dot size factor:</strong> The relative size of the dots.</p></li>
+<li><p><strong>Colors:</strong> Customize colors for origin display elements.</p></li>
+<li><p><strong>Base line width:</strong> Set rectangle line thickness in the viewport.</p></li>
+<li><p><strong>Dot size factor:</strong>  Adjust dot size for origin markers.</p></li>
 </ul>
+<a class="reference internal image-reference" href="_images/img_preferences_setorigin.png"><img alt="_images/img_preferences_setorigin.png" src="_images/img_preferences_setorigin.png" style="width: 480px;" />
+</a>
 </section>
-<section id="key-settings-wip">
-<h3>Key settings (WIP)<a class="headerlink" href="#key-settings-wip" title="Link to this heading"></a></h3>
-<p>This section is in work in progress.</p>
-<a class="reference internal image-reference" href="_images/img_preferences_v02.png"><img alt="_images/img_preferences_v02.png" src="_images/img_preferences_v02.png" style="width: 481px;" />
+<section id="key-settings">
+<h3>Key settings<a class="headerlink" href="#key-settings" title="Link to this heading"></a></h3>
+<p>The keymap options allow you to customize how QBlocker operators are called.</p>
+<ul class="simple">
+<li><p><strong>Hotkey assignment</strong> - Each action can be set from a dropdown list.</p></li>
+<li><p><strong>Number key operators</strong> - Define which QBlock object types can be created directly from inside another modal operator using the number keys (1-9).</p></li>
+</ul>
+<a class="reference internal image-reference" href="_images/img_preferences_keys.png"><img alt="_images/img_preferences_keys.png" src="_images/img_preferences_keys.png" style="width: 480px;" />
 </a>
 <hr></section>
 </section>
@@ -200,12 +230,12 @@
 <section id="place-working-plane">
 <h3>Place Working Plane<a class="headerlink" href="#place-working-plane" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>W</strong></p>
-<p>You can create an aligned working plane on the surface of the objects, and create new meshes on the grid.</p>
+<p>Create an aligned working plane on the surface of existing geometry, and use it as a grid for placing new objects.</p>
 <ul class="simple">
-<li><p>Lock working plane grid center to snap points.</p></li>
-<li><p>The plane data is saved for the addon, so creating new objects will recall the previous plane.</p></li>
-<li><p>The plane grid size matches the Blender original grid steps.</p></li>
-<li><p>The 3d cursor will be aligned to the WP center if it is set in the addon preferences.</p></li>
+<li><p>The grid center can snap to points for precise alignment.</p></li>
+<li><p>The working plane is remembered by the addon, so new objects use the last placed plane.</p></li>
+<li><p>Grid size follows Blender’s original grid step settings.</p></li>
+<li><p>If enabled in Preferences, the 3D cursor is aligned to the working plane center.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_workingplane1.gif"><img alt="_images/gif_workingplane1.gif" src="_images/gif_workingplane1.gif" style="width: 320px;" />
 </a>
@@ -215,48 +245,53 @@
 <section id="resize-working-plane">
 <h3>Resize Working Plane<a class="headerlink" href="#resize-working-plane" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Hold CTRL + W</strong></p>
-<p>When the working plane is active, hold Ctrl+W to set the grid size.
-Work with the snapping tool too.</p>
+<p>When the working plane is active, hold <strong>Ctrl + W</strong> and drag to change the grid size.
+This also works together with snapping.</p>
 </section>
 <section id="reset-the-working-plane-size">
 <h3>Reset the Working Plane size<a class="headerlink" href="#reset-the-working-plane-size" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Shift + W</strong></p>
-<p>Press Shift+W to reset the working plane grid size to the default value.</p>
+<p>Press <strong>Shift + W</strong> to reset the grid size to its default value.</p>
 <hr></section>
 </section>
 <section id="create-objects">
 <h2>Create Objects<a class="headerlink" href="#create-objects" title="Link to this heading"></a></h2>
-<p>Object List:</p>
+<p>Available object types:</p>
 <ul class="simple">
-<li><p><strong>Plane/Cube</strong> : Simple cube and plane object.</p></li>
-<li><p><strong>Circle/Cylinder</strong> : Simple Cylinder and Circle object.</p></li>
-<li><p><strong>Cone</strong> : Same as the cylinder, but after setting the height, hold the mouse to set the top radius.</p></li>
-<li><p><strong>Tube</strong> : Sam as the cylinder, but with thickness as the second radius.</p></li>
-<li><p><strong>Capsule</strong> : Generic capsule object.</p></li>
-<li><p><strong>Sphere</strong> : Simple Sphere.</p></li>
-<li><p><strong>SphereCube</strong> : Spherical subdivided cube object with evenly distributed segments.</p></li>
-<li><p><strong>Pyramid</strong> : Simple pyramid.</p></li>
-<li><p><strong>Linked</strong> : Use the active object as the geometry for the tool.</p></li>
+<li><p><strong>Plane / Cube</strong> - Standard cube or a flat plane.</p></li>
+<li><p><strong>Circle / Cylinder</strong> - Cylinder or flat circle.</p></li>
+<li><p><strong>Cone</strong> - Like a cylinder, but the top radius can be adjusted after setting the height.</p></li>
+<li><p><strong>Tube</strong> - Like a cylinder, but with thickness controlled by a second radius.</p></li>
+<li><p><strong>Capsule</strong> - Rounded capsule shape.</p></li>
+<li><p><strong>Sphere</strong> - Standard UV sphere.</p></li>
+<li><p><strong>SphereCube</strong> - Subdivided cube reshaped into a sphere, with evenly distributed segments.</p></li>
+<li><p><strong>Pyramid</strong> - Simple pyramid mesh.</p></li>
+<li><p><strong>Linked</strong> - Uses the active object’s geometry as the source for the tool.</p></li>
 </ul>
 <section id="quick-switch-object-type">
 <h3>Quick switch object type<a class="headerlink" href="#quick-switch-object-type" title="Link to this heading"></a></h3>
-<p>Hotkey: <strong>1-5</strong></p>
-<p>Switch the object type without stopping and start another operator.</p>
+<p>Hotkey: <strong>1-9</strong></p>
+<p>Switch the current object type without stopping the active operator.
+The object type assigned to each number key can be changed in the preferences.</p>
 <ol class="arabic simple">
 <li><p>Cube</p></li>
 <li><p>Cylinder</p></li>
 <li><p>Sphere</p></li>
 <li><p>Cone</p></li>
 <li><p>Tube</p></li>
+<li><p>Capsule</p></li>
+<li><p>SphereCube</p></li>
+<li><p>Pyramid</p></li>
+<li><p>Not defined</p></li>
 </ol>
 </section>
 <section id="orientation">
 <h3>Orientation<a class="headerlink" href="#orientation" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Q</strong></p>
-<p>You can change the axis alignment of the objects.</p>
+<p>Change the axis alignment of newly created objects.</p>
 <ul class="simple">
-<li><p><strong>Axis align:</strong> The object rotation is similar to the Blender original world rotation.</p></li>
-<li><p><strong>Oriented align:</strong> If the target is an object, the rotation is calculated from the target polygon’s smallest bounding box.</p></li>
+<li><p><strong>Axis align:</strong> Aligns the object rotation to Blender’s global axes.</p></li>
+<li><p><strong>Oriented align:</strong> If the target is an object, rotation is based on the smallest bounding box of the target polygon.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_alignments.gif"><img alt="_images/gif_alignments.gif" src="_images/gif_alignments.gif" style="width: 320px;" />
 </a>
@@ -265,27 +300,28 @@ Work with the snapping tool too.</p>
 <h3>Hit filter<a class="headerlink" href="#hit-filter" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>E</strong></p>
 <ul class="simple">
-<li><p>All: Hit the closest object or grid under the mouse.</p></li>
-<li><p>Front Grid: Hit surfaces only if it is in front of the grid.</p></li>
-<li><p>Grid Only: The grid surface only.</p></li>
+<li><p>All: Hits the closest surface or grid under the mouse.</p></li>
+<li><p>Front Grid: Only hits surfaces in front of the grid.</p></li>
+<li><p>Grid Only: Only the working plane grid is hit.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_ignore_grid.gif"><img alt="_images/gif_ignore_grid.gif" src="_images/gif_ignore_grid.gif" style="width: 320px;" />
 </a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When the “Front Grid” filter is active, and the mesh surface lying on the grid, the tool will hit on the grid.</p>
+<p>With <strong>Front Grid</strong>, if a surface lies directly on the grid, the tool will hit the grid instead of the surface.</p>
 </div>
 </section>
 <section id="base-type">
 <h3>Base type<a class="headerlink" href="#base-type" title="Link to this heading"></a></h3>
-<p>Hotkey: <strong>Hold CTRL, SHIFT, CTRL + SHIFT</strong></p>
-<p>For all object types, there are four variations to lay down the base of the mesh:</p>
+<p>Hotkey: <strong>Hold CTRL, SHIFT, CTRL + SHIFT, ALT, ALT + SHIFT</strong></p>
+<p>For all object types, there are four variations to lay down the base of the mesh. There are two additional type for cylindrical objects.</p>
 <ul class="simple">
 <li><p>Corner to corner ( Default )</p></li>
 <li><p>Centered Rechtangle ( Ctrl )</p></li>
 <li><p>Centered Square ( Shift )</p></li>
 <li><p>Uniform All ( Ctrl + Shift )</p></li>
-<li><p>Place (Alt): Only works with the Linked objects. This will place the source one with the original scale.</p></li>
+<li><p>Radius Base (Alt)</p></li>
+<li><p>Radius Base Uniform (Alt + Shift)</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_basetype_1.gif"><img alt="_images/gif_basetype_1.gif" src="_images/gif_basetype_1.gif" style="width: 320px;" />
 </a>
@@ -295,36 +331,34 @@ Work with the snapping tool too.</p>
 </a>
 <a class="reference internal image-reference" href="_images/gif_basetype_4.gif"><img alt="_images/gif_basetype_4.gif" src="_images/gif_basetype_4.gif" style="width: 320px;" />
 </a>
+<a class="reference internal image-reference" href="_images/gif_basetype_radius.gif"><img alt="_images/gif_basetype_radius.gif" src="_images/gif_basetype_radius.gif" style="width: 320px;" />
+</a>
 </section>
 <section id="increment-height">
 <h3>Increment Height<a class="headerlink" href="#increment-height" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Hold Shift</strong></p>
-<p>You can force the height value to increment by the grid step.</p>
+<p>Force the object’s height to increase in grid step increments.</p>
 <a class="reference internal image-reference" href="_images/gif_increment.gif"><img alt="_images/gif_increment.gif" src="_images/gif_increment.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="origin-position">
 <h3>Origin position<a class="headerlink" href="#origin-position" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>O</strong></p>
-<p>You can switch ground or centered origin on the fly.</p>
+<p>Switch the object origin between ground-based and centered placement.</p>
 <a class="reference internal image-reference" href="_images/gif_centered.gif"><img alt="_images/gif_centered.gif" src="_images/gif_centered.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="flat-mesh-variants">
 <h3>Flat Mesh variants<a class="headerlink" href="#flat-mesh-variants" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>H</strong></p>
-<p>In Cube and Cylinder operator you can switch the mesh to a flat variant.</p>
-<ul class="simple">
-<li><p>Plane &lt;-&gt; Cube</p></li>
-<li><p>Circle &lt;-&gt; Cylinder</p></li>
-</ul>
+<p>Quickly toggle between flat and solid mesh variants.</p>
 <a class="reference internal image-reference" href="_images/gif_flat.gif"><img alt="_images/gif_flat.gif" src="_images/gif_flat.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="smooth-geometry">
 <h3>Smooth Geometry<a class="headerlink" href="#smooth-geometry" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>D</strong></p>
-<p>You can toggle the smoothness of some objects.</p>
+<p>Toggle smooth shading on supported objects.</p>
 <a class="reference internal image-reference" href="_images/gif_smooth.gif"><img alt="_images/gif_smooth.gif" src="_images/gif_smooth.gif" style="width: 320px;" />
 </a>
 </section>
@@ -335,10 +369,10 @@ Work with the snapping tool too.</p>
 <li><p><strong>Hold S + Mouse Wheel Up/Down</strong> ,</p></li>
 <li><p><strong>Hold S + Mouse move left/right</strong></p></li>
 </ul>
-<p>You can change the Cylinder/Circle and Sphere segments by holding the S key and:</p>
+<p>Adjust the segment count of radial objects (e.g., cylinder, sphere).</p>
 <ul class="simple">
 <li><p>Move your mouse left and right.</p></li>
-<li><p>scroll with the mouse wheel.</p></li>
+<li><p>Scroll with the mouse wheel.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_segments.gif"><img alt="_images/gif_segments.gif" src="_images/gif_segments.gif" style="width: 320px;" />
 </a>
@@ -346,14 +380,14 @@ Work with the snapping tool too.</p>
 <section id="vertices-and-edges-snap">
 <h3>Vertices and Edges Snap<a class="headerlink" href="#vertices-and-edges-snap" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Y, Z</strong></p>
-<p>Calculate the snapable point on the polygon vertices and edges, based on the snap division.</p>
+<p>Snap to vertices or edges of polygons, based on the current snap division.</p>
 <a class="reference internal image-reference" href="_images/gif_snap_base.gif"><img alt="_images/gif_snap_base.gif" src="_images/gif_snap_base.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="oriented-grid-snap">
 <h3>Oriented Grid Snap<a class="headerlink" href="#oriented-grid-snap" title="Link to this heading"></a></h3>
 <p>Hotkeys: <strong>X</strong></p>
-<p>The oriented bounding box will calculate the smallest rotation so your polygon aligns perfectly with the surface.</p>
+<p>Align polygons to surfaces using the smallest possible rotation of their oriented bounding box.</p>
 <a class="reference internal image-reference" href="_images/gif_snap_orient.gif"><img alt="_images/gif_snap_orient.gif" src="_images/gif_snap_orient.gif" style="width: 320px;" />
 </a>
 </section>
@@ -364,10 +398,10 @@ Work with the snapping tool too.</p>
 <li><p><strong>Hold C + Mouse Wheel Up/Down</strong> ,</p></li>
 <li><p><strong>Hold C + Mouse move left/right</strong></p></li>
 </ul>
-<p>You can change the subdivision for snapping:</p>
+<p>Change the snap subdivision level:</p>
 <ul class="simple">
-<li><p>In simple snap it will multiply the snap points on the edges.</p></li>
-<li><p>With the oriented snap it will increase the subdivision of the grid.</p></li>
+<li><p>For simple snap, it multiplies snap points along edges.</p></li>
+<li><p>For oriented snap, it increases the grid’s subdivision.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_snap_segments.gif"><img alt="_images/gif_snap_segments.gif" src="_images/gif_snap_segments.gif" style="width: 320px;" />
 </a>
@@ -377,25 +411,26 @@ Work with the snapping tool too.</p>
 <h2>Create Linked Object<a class="headerlink" href="#create-linked-object" title="Link to this heading"></a></h2>
 <div class="admonition-v0-2 admonition">
 <p class="admonition-title">v0.2</p>
-<p>A new operator was added to the right-click options menu.</p>
+<p>A new operator has been added to the right-click context menu.</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>If the origin of the source object is outside the mesh volume, the operator will fail to calculate the proper bounding box.</p>
+<p>If the origin of the source object lies outside its mesh volume, the operator may fail to calculate a proper bounding box.</p>
 </div>
-<p>This operator uses the active object instead of the generated one.</p>
+<p>This operator uses the active object as the source instead of generating a new mesh.</p>
 <section id="alternative-base-types">
 <h3>Alternative Base types<a class="headerlink" href="#alternative-base-types" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>A</strong></p>
-<p>By default, the operator uses the alternative base types, but you can switch back to the original by pressing the <strong>A</strong> key.
-With this mode, the new object will be rotated in the direction of the second point after clicking and holding the mouse button.</p>
+<p>By default, the operator uses alternative base types.
+Press <strong>A</strong> to switch back to the original mode.</p>
+<p>With alternative base types, the new object is rotated toward the second point after you click and hold the mouse button.</p>
 <div class="line-block">
 <div class="line"><strong>Origin to Point ( Default ):</strong></div>
-<div class="line">The Object origin will be positioned at the first point, and scaled to reach the second one.</div>
+<div class="line">The object origin is placed at the first point and scaled to reach the second.</div>
 <div class="line"><strong>Between two Points ( Ctrl ):</strong></div>
-<div class="line">The object will be placed between the two points.</div>
+<div class="line">The object is placed midway between the two points.</div>
 <div class="line"><strong>Place( Shift ):</strong></div>
-<div class="line">Place the object on the first point and rotate toward the second one. The size will match with the original one.</div>
+<div class="line">The object is placed on the first point, rotated toward the second, and scaled to match its original size.</div>
 </div>
 <a class="reference internal image-reference" href="_images/gif_linked_CtoP.gif"><img alt="_images/gif_linked_CtoP.gif" src="_images/gif_linked_CtoP.gif" style="width: 320px;" />
 </a>
@@ -407,14 +442,14 @@ With this mode, the new object will be rotated in the direction of the second po
 <section id="change-axis">
 <h3>Change Axis<a class="headerlink" href="#change-axis" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>F</strong></p>
-<p>You can change between X+ and Y+ axis to be the direction of the new meshes.</p>
+<p>Switch the alignment axis between <strong>X+</strong> and <strong>Y+</strong> for the direction of new meshes.</p>
 <a class="reference internal image-reference" href="_images/gif_linked_axis.gif"><img alt="_images/gif_linked_axis.gif" src="_images/gif_linked_axis.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="linked-or-copy">
 <h3>Linked or Copy<a class="headerlink" href="#linked-or-copy" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>L</strong></p>
-<p>Choose if the tool creates new mesh data for the objects, or links it to the source.</p>
+<p>Choose whether the tool creates new mesh data or links to the source object.</p>
 <ul class="simple">
 <li><p>Copy &lt;-&gt; Linked</p></li>
 </ul>
@@ -423,30 +458,146 @@ With this mode, the new object will be rotated in the direction of the second po
 <section id="convert-to-qobject">
 <h2>Convert to QObject<a class="headerlink" href="#convert-to-qobject" title="Link to this heading"></a></h2>
 <p><strong>Object Mode Context Menu -&gt; Convert to QObject</strong></p>
-<p>With this operator, you can turn any object into QObject.
-The tool will calculate the mesh parameters from the source mesh volume.</p>
+<p>This operator converts any mesh object into a QObject.
+The tool calculates QObject parameters based on the volume of the source mesh.</p>
 <a class="reference internal image-reference" href="_images/img_convertqobject_02.png"><img alt="_images/img_convertqobject_02.png" src="_images/img_convertqobject_02.png" style="width: 285px;" />
 </a>
 <hr></section>
 <section id="parametric-objects">
 <h2>Parametric Objects<a class="headerlink" href="#parametric-objects" title="Link to this heading"></a></h2>
 <p><strong>Properties Panel-&gt; Object Data-&gt; QObject Properties</strong></p>
-<p>After creating the QBlocker object, you can change the parameters and recalculate the mesh.</p>
+<p>After creating a QBlocker object, you can adjust its parameters and regenerate the mesh.</p>
 <a class="reference internal image-reference" href="_images/img_parametric.png"><img alt="_images/img_parametric.png" src="_images/img_parametric.png" style="width: 328px;" />
 </a>
 <p><strong>Object Mode Context Menu -&gt; QObject Properties</strong></p>
 <div class="admonition-v0-2 admonition">
 <p class="admonition-title">v0.2</p>
-<p>A new operator was added to the right-click options menu.</p>
+<p>A new operator has been added to the right-click context menu.</p>
 </div>
-<p>You can open a floating window to change the parameters of the QObject. Tweak the values will recreate the mesh data.</p>
+<p>Opens a floating window to edit QObject parameters.
+Changing values immediately recalculates and updates the mesh.</p>
 <a class="reference internal image-reference" href="_images/gif_floater_params_02.gif"><img alt="_images/gif_floater_params_02.gif" src="_images/gif_floater_params_02.gif" style="width: 320px;" />
 </a>
+<section id="object-parameters">
+<h3>Object parameters<a class="headerlink" href="#object-parameters" title="Link to this heading"></a></h3>
+<p>Each QBlock object type has its own adjustable parameters.
+Some can be changed interactively during creation, while others are only available afterwards in the operator panel.</p>
+<section id="cube">
+<h4>Cube<a class="headerlink" href="#cube" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Flat</strong> - Switch between a cube and a single flat plane.</p></li>
+<li><p><strong>Centered</strong> - Place the cube centered or on the base.</p></li>
+<li><p><strong>Mark Sharp Edges</strong> - Toggle automatic sharp-edge marking.</p></li>
+<li><p><strong>Scale (X/Y/Z)</strong> - Set object dimensions.</p></li>
+<li><p><strong>Taper</strong> - Adjust top face relative to base.</p></li>
+<li><p><strong>Subdivisions (X/Y/Z)</strong> - Number of divisions along each axis.</p></li>
+</ul>
+</section>
+<section id="cylinder-disk">
+<h4>Cylinder / Disk<a class="headerlink" href="#cylinder-disk" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Flat</strong> - Switch to a flat disk.</p></li>
+<li><p><strong>Centered</strong> - Place the cylinder centered or on the base.</p></li>
+<li><p><strong>Smooth</strong> - Shade faces smooth or flat.</p></li>
+<li><p><strong>Mark Sharp Edges</strong> - Toggle automatic sharp-edge marking.</p></li>
+<li><p><strong>Depth</strong> - Cylinder height.</p></li>
+<li><p><strong>Radius</strong> - Cylinder radius.</p></li>
+<li><p><strong>Close caps</strong> - Fill the top and bottom.</p></li>
+<li><p><strong>Segments</strong> - Number of sides (minimum 3).</p></li>
+<li><p><strong>Height Segments</strong> - Subdivisions along the height.</p></li>
+<li><p><strong>Slice on / Start / End</strong> - Cut the mesh by angle.</p></li>
+<li><p><strong>UV Stretch</strong> - Control UV scaling.</p></li>
+<li><p><strong>Aspect (X/Y)</strong> - Adjust aspect ratio.</p></li>
+</ul>
+</section>
+<section id="tube-ring">
+<h4>Tube / Ring<a class="headerlink" href="#tube-ring" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Flat</strong> - Switch to a flat ring.</p></li>
+<li><p><strong>Centered</strong> - Place tube centered or on base.</p></li>
+<li><p><strong>Smooth</strong> - Shade faces smooth or flat.</p></li>
+<li><p><strong>Mark Sharp Edges</strong> - Toggle automatic sharp-edge marking.</p></li>
+<li><p><strong>Depth</strong> - Tube height.</p></li>
+<li><p><strong>Radius</strong> - Outer radius.</p></li>
+<li><p><strong>Thickness</strong> - Inner radius difference.</p></li>
+<li><p><strong>Close caps</strong> - Fill the ends.</p></li>
+<li><p><strong>Segments</strong> - Number of sides (minimum 3).</p></li>
+<li><p><strong>Height Segments</strong> - Subdivisions along height.</p></li>
+<li><p><strong>Slice on / Start / End</strong> - Cut the mesh by angle.</p></li>
+<li><p><strong>UV Stretch</strong> - Control UV scaling.</p></li>
+<li><p><strong>Aspect (X/Y)</strong> - Adjust aspect ratio.</p></li>
+</ul>
+</section>
+<section id="cone">
+<h4>Cone<a class="headerlink" href="#cone" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Centered</strong> - Place cone centered or on base.</p></li>
+<li><p><strong>Smooth</strong> - Shade faces smooth or flat.</p></li>
+<li><p><strong>Mark Sharp Edges</strong> - Toggle automatic sharp-edge marking.</p></li>
+<li><p><strong>Depth</strong> - Cone height.</p></li>
+<li><p><strong>Radius</strong> - Base radius.</p></li>
+<li><p><strong>Top Radius</strong> - Top radius.</p></li>
+<li><p><strong>Close caps</strong> - Fill the top and bottom.</p></li>
+<li><p><strong>Segments</strong> - Number of sides (minimum 3).</p></li>
+<li><p><strong>Height Segments</strong> - Subdivisions along height.</p></li>
+<li><p><strong>Slice on / Start / End</strong> - Cut the mesh by angle.</p></li>
+<li><p><strong>UV Stretch</strong> - Control UV scaling.</p></li>
+<li><p><strong>Aspect (X/Y)</strong> - Adjust aspect ratio.</p></li>
+</ul>
+</section>
+<section id="capsule">
+<h4>Capsule<a class="headerlink" href="#capsule" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Centered</strong> - Place capsule centered or on base.</p></li>
+<li><p><strong>Smooth</strong> - Shade faces smooth or flat.</p></li>
+<li><p><strong>Mark Sharp Edges</strong> - Toggle automatic sharp-edge marking.</p></li>
+<li><p><strong>Depth</strong> - Capsule height.</p></li>
+<li><p><strong>Radius</strong> - Capsule radius.</p></li>
+<li><p><strong>Segments</strong> - Number of sides (minimum 3).</p></li>
+<li><p><strong>Height Segments</strong> - Subdivisions along height.</p></li>
+<li><p><strong>Slice on / Start / End</strong> - Cut the mesh by angle.</p></li>
+<li><p><strong>UV Stretch</strong> - Control UV scaling.</p></li>
+<li><p><strong>Aspect (X/Y)</strong> - Adjust aspect ratio.</p></li>
+</ul>
+</section>
+<section id="sphere">
+<h4>Sphere<a class="headerlink" href="#sphere" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Centered</strong> - Place sphere centered or on base.</p></li>
+<li><p><strong>Smooth</strong> - Shade faces smooth or flat.</p></li>
+<li><p><strong>Mark Sharp Edges</strong> - Toggle automatic sharp-edge marking.</p></li>
+<li><p><strong>Radius</strong> - Sphere radius.</p></li>
+<li><p><strong>Segments</strong> - Number of divisions.</p></li>
+<li><p><strong>Slice on / Start / End</strong> - Cut the mesh by angle.</p></li>
+<li><p><strong>UV Stretch</strong> - Control UV scaling.</p></li>
+<li><p><strong>Aspect</strong> - Adjust scaling of X/Y/Z.</p></li>
+</ul>
+</section>
+<section id="spherecube">
+<h4>SphereCube<a class="headerlink" href="#spherecube" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Centered</strong> - Place SphereCube centered or on base.</p></li>
+<li><p><strong>Smooth</strong> - Shade faces smooth or flat.</p></li>
+<li><p><strong>Radius</strong> - SphereCube radius.</p></li>
+<li><p><strong>Subdivisions (X/Y/Z)</strong> - Number of subdivisions.</p></li>
+<li><p><strong>Aspect</strong> - Adjust scaling of X/Y/Z.</p></li>
+</ul>
+</section>
+<section id="pyramid">
+<h4>Pyramid<a class="headerlink" href="#pyramid" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Centered</strong> - Place pyramid centered or on base.</p></li>
+<li><p><strong>Scale (X/Y/Z)</strong> - Set dimensions.</p></li>
+<li><p><strong>Taper</strong> - Adjust top size (default 1.0 for pyramid).</p></li>
+<li><p><strong>Subdivisions (X/Y/Z)</strong> - Number of divisions.</p></li>
+</ul>
 <hr></section>
+</section>
+</section>
 <section id="slice-parameter">
 <h2>Slice parameter<a class="headerlink" href="#slice-parameter" title="Link to this heading"></a></h2>
 <p><strong>Properties Panel-&gt; Object Data-&gt; QObject Properties</strong></p>
-<p>The cylindrical object has an optional slice variant that can be set from the properties panel.</p>
+<p>Cylindrical objects include an optional <strong>Slice</strong> parameter, available in the properties panel.</p>
 <a class="reference internal image-reference" href="_images/gif_slice.gif"><img alt="_images/gif_slice.gif" src="_images/gif_slice.gif" style="width: 320px;" />
 </a>
 <hr></section>
@@ -457,10 +608,12 @@ The tool will calculate the mesh parameters from the source mesh volume.</p>
 <p class="admonition-title">v0.2</p>
 <p>A new operator was added to the right-click options menu.</p>
 </div>
-<p>QObjects have an offset value to generate the mesh relative to the object origin.
-With this operator, you can place the origin at the corners or edge centers of the qobject.
-The tool will set the offset and move the object location to compensate for the location shifting.
-The operator calculates the targets from the bounding box for cubes, but the radius is used in cylindrical objects to maintain size and location when the segment count is changed.</p>
+<p>QObjects have an offset value that defines how the mesh is generated relative to its origin.
+This operator moves the origin to corners or edge centers, automatically adjusting the offset and object location to avoid shifting.</p>
+<ul class="simple">
+<li><p>For cubes, targets are calculated from the bounding box.</p></li>
+<li><p>For cylindrical objects, the radius is used so that size and location remain consistent even if the segment count changes.</p></li>
+</ul>
 <a class="reference internal image-reference" href="_images/gif_set_origin_v02.gif"><img alt="_images/gif_set_origin_v02.gif" src="_images/gif_set_origin_v02.gif" style="width: 320px;" />
 </a>
 <div class="admonition warning">
@@ -468,6 +621,22 @@ The operator calculates the targets from the bounding box for cubes, but the rad
 <p>The operator only takes into account the active object location. If the mesh data is linked, the location of related objects will change.</p>
 </div>
 <hr></section>
+<section id="visual-helpers">
+<h2>Visual helpers<a class="headerlink" href="#visual-helpers" title="Link to this heading"></a></h2>
+<p>QBlocker now displays visual guides while creating objects.
+These helpers make it easier to judge dimensions and placement in the viewport.</p>
+<ul class="simple">
+<li><p><strong>Outlines</strong> - show the base shape of the object.</p></li>
+<li><p><strong>Circles</strong> - indicate radius-based creation modes.</p></li>
+<li><p><strong>Arrows</strong> - mark the height or length direction.</p></li>
+<li><p><strong>Tick marks</strong> - optional ticks on arrows visible while increment height options is on.</p></li>
+<li><p><strong>Numeric dimensions</strong> - live measurements are shown in system units.</p></li>
+</ul>
+<p>These helpers are visible only during the creation process.
+They can be toggled on or off in the help overlay with <strong>Toggle Visuals</strong>.</p>
+<a class="reference internal image-reference" href="_images/gif_visuals.gif"><img alt="_images/gif_visuals.gif" src="_images/gif_visuals.gif" style="width: 320px;" />
+</a>
+</section>
 </section>
 
 

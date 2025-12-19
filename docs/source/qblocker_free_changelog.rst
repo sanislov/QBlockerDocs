@@ -7,7 +7,7 @@ v0.1.7
 Improvements
 ~~~~~~~~~~~~
 * Major internal code refactor to improve performance and ensure future compatibility.
-* Full support for Blender 3.6 LTS, 4.2 LTS, and newer versions.
+* Fully compatible with Blender 3.6 LTS, 4.2 LTS, 4.5 LTS and 5.0.
 
 Changes
 ~~~~~~~

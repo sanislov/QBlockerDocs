@@ -1,4 +1,4 @@
-QBlocker free v0.1.7
+QBlocker free 0.1.7
 ####################
 
 .. toctree::
@@ -12,35 +12,34 @@ Preferences
 
 General settings
 ================
-* Active mouse button: Select your preferred mouse button.
-* Show hep text: Turn off and on the help section.
-* Show parameters at cursor: Turn off and on the tool settings.
-* Show orientation axis: Hide axis from view when moving mouse.
-* Hit settings: Default value for hit filter.
-* Colors: All tool text-related colors.
+* **Active mouse button:** Select your preferred mouse button.
+* **Show help text:** Turn off and on the help section.
+* **Show parameters at cursor:** Toggle tool parameters display at the mouse cursor.
+* **Show orientation axis:** Show or hide the orientation axis while moving the mouse.
+* **Colors:** Customize the colors used for tool text.
 
 RayCast settings
 ================
-* Hit settings: Default value for hit filter.
-* Ignore Wire and Bounds objects: Exclude object from the raycast if the viewport display is "Wire" or "Bounds".
+* **Hit settings:** Set the default filter for raycast hits.
+* **Ignore Wire and Bounds objects:** Exclude objects shown as "Wire" or "Bounds" from raycasts.
 
 Working Plane settings
 ======================
-* Grid cell count: The number of grid cells drawn on view.
-* Grid lines color: The color of the working plane grid.
-* Align 3D cursor: Align the 3d cursor together with the Working Plane.
+* **Grid cell count:** The number of grid cells drawn on view.
+* **Grid lines color:** Color of the working plane grid.
+* **Align 3D cursor:** Optionally align the 3D cursor to the working plane center.
 
 Snap Settings
 =============
-* Turn off snapping in height stage: When start to pull the object height, the snap will be turned off.
-* Snap Distance: Set the minimum distance to snap a point.
-* Dot size factor: The relative size of the default snap dot size.
-* Colors: All the snap tool-related colors.
+* **Turn off snapping in height stage:** Disable snapping when adjusting object height.
+* **Snap Distance:** Minimum distance for snapping to occur.
+* **Dot size factor:** Adjust the size of snap dots.
+* **Colors:** Customize colors for snap indicators.
 
 
 Object settings
 ===============
-* Default segments: Set the segment count for cylinder and sphere.
+* **Default segments:** Set the default number of segments for cylindrical objects.
 
 .. image:: _static/img_preferences5.png
    :width: 481px
@@ -69,11 +68,12 @@ Place Working Plane
 
 Hotkey: **W**
 
-You can create an aligned working plane on the surface of the objects, and create new meshes on the grid.
+Create an aligned working plane on the surface of existing geometry, and use it as a grid for placing new objects.
 
-* Lock working plane grid center to snap points.
-* The plane data is saved for the addon, so creating new objects will recall the previous plane.
-* The plane grid size matches with the Blender original grid steps.
+* The grid center can snap to points for precise alignment.
+* The working plane is remembered by the addon, so new objects use the last placed plane.
+* Grid size follows Blender's original grid step settings.
+* If enabled in Preferences, the 3D cursor is aligned to the working plane center.
 
 .. image:: _static/gif_workingplane1.gif
    :width: 320px
@@ -86,15 +86,15 @@ Resize Working Plane
 
 Hotkey: **Hold CTRL + W**
 
-When the working plane is active, hold Ctrl+W to set the grid size.
-Work with the snapping tool too.
+When the working plane is active, hold **Ctrl + W** and drag to change the grid size.
+This also works together with snapping.
 
 Reset the Working Plane size
 ============================
 
 Hotkey: **Shift + W**
 
-Press Shift+W to reset the working plane grid size to the default value.
+Press **Shift + W** to reset the grid size to its default value.
 
 .. raw:: html
 
@@ -105,21 +105,21 @@ Create Objects
 
 Object List:
 
-* **Plane/Cube** : Simple cube and plane object.
+* **Plane / Cube** - Standard cube or a flat plane.
 * **CornerCube** : Simple cube but the origin is positioned in the corner.
-* **Circle/Cylinder** : Simple Cylinder and Circle object.
-* **Sphere** : Simple Sphere.
-* **SphereCube** : Spherical subdivided cube object with evenly distributed segments.
+* **Circle / Cylinder** - Cylinder or flat circle.
+* **Sphere** - Standard UV sphere.
+* **SphereCube** - Subdivided cube reshaped into a sphere, with evenly distributed segments.
 
 Orientation
 ===========
 
 Hotkey: **Q**
 
-You can change the alignment calculation of the objects.
+Change the axis alignment of newly created objects.
 
-* **Axis align:** The object rotation is similar to the blender's original world rotation.
-* **Oriented align:** If the target is an object, the rotation is calculated from the target polygon's smallest bounding box.
+* **Axis align:** Aligns the object rotation to Blender's global axes.
+* **Oriented align:** If the target is an object, rotation is based on the smallest bounding box of the target polygon.
 
 .. image:: _static/gif_alignments.gif
    :width: 320px
@@ -129,14 +129,14 @@ Hit filter
 
 Hotkey: **E**
 
-* All: Hit the closest object or grid under the mouse.
-* Front Grid: Hit surfaces only if it is in front of the grid.
-* Grid Only: The grid surface only.
+* All: Hits the closest surface or grid under the mouse.
+* Front Grid: Only hits surfaces in front of the grid.
+* Grid Only: Only the working plane grid is hit.
 
 .. image:: _static/gif_ignore_grid.gif
    :width: 320px
 
-.. note:: When the Front Grid filter is active, and the mesh surface lying on the grid, the tool will calculate on the grid.
+.. note:: With **Front Grid**, if a surface lies directly on the grid, the tool will hit the grid instead of the surface.
 
 Base type
 =========
@@ -170,7 +170,7 @@ Increment Height
 
 Hotkey: **Hold Shift**
 
-You can force the height value to increment by the grid step.
+Force the object's height to increase in grid step increments.
 
 .. image:: _static/gif_increment.gif
    :width: 320px
@@ -180,31 +180,28 @@ Origin position
 
 Hotkey: **O**
 
-You can switch ground or centered origin on the fly.
+Switch the object origin between ground-based and centered placement.
 
 .. image:: _static/gif_centered.gif
    :width: 320px
 
-Mesh alternative
-================
+Flat Mesh variants
+==================
 
 Hotkey: **H**
 
-In Cube, CornerCube and Cylinder operator you can switch mesh type.
-
-* Plane <-> Cube
-* Corner Plane <-> CornerCube
-* Circle <-> Cylinder
+Quickly toggle between flat and solid mesh variants.
 
 .. image:: _static/gif_flat.gif
    :width: 320px
+
 
 Smooth Geometry
 ===============
 
 Hotkey: **D**
 
-You can toggle the smoothness of the Cylinder and Sphere.
+Toggle smooth shading on supported objects.
 
 .. image:: _static/gif_smooth.gif
    :width: 320px
@@ -217,10 +214,10 @@ Hotkeys:
 * **Hold S + Mouse Wheel Up/Down** ,
 * **Hold S + Mouse move left/right**
 
-You can change the Cylinder/Circle and Sphere segments by holding the S key and:
+Adjust the segment count of radial objects (e.g., cylinder, sphere).
 
 * Move your mouse left and right.
-* scroll with the mouse wheel.
+* Scroll with the mouse wheel.
 
 .. image:: _static/gif_segments.gif
    :width: 320px
@@ -230,7 +227,7 @@ Vertices and Edges Snap
 
 Hotkey: **Y, Z**
 
-Calculate the snapable point on the polygon vertices and edges, based on the snap division.
+Snap to vertices or edges of polygons, based on the current snap division.
 
 .. image:: _static/gif_snap_base.gif
    :width: 320px
@@ -241,7 +238,7 @@ Oriented Grid Snap
 
 Hotkeys: **X**
 
-The oriented bounding box will calculate the smallest rotation so your polygon aligns perfectly with the surface.
+Align polygons to surfaces using the smallest possible rotation of their oriented bounding box.
 
 .. image:: _static/gif_snap_orient.gif
    :width: 320px
@@ -254,10 +251,10 @@ Hotkeys:
 * **Hold C + Mouse Wheel Up/Down** ,
 * **Hold C + Mouse move left/right**
 
-You can change the subdivision for snapping:
+Change the snap subdivision level:
 
-* With a simple snap it will multiply the snap points on the edges.
-* With oriented snap it will increase the subdivision of the grid.
+* For simple snap, it multiplies snap points along edges.
+* For oriented snap, it increases the grid's subdivision.
 
 .. image:: _static/gif_snap_segments.gif
    :width: 320px
@@ -266,13 +263,13 @@ You can change the subdivision for snapping:
 
    <hr>
 
-Convert to QBlock
-*****************
+Convert to QObject
+******************
 
 **Add -> Convert to QBlock**
 
-With this tool, you can turn any object into QBlock.
-The tool will calculate the mesh parameters from the source mesh volume.
+This operator converts any mesh object into a QObject.
+The tool calculates QObject parameters based on the volume of the source mesh.
 
 .. image:: _static/img_turnintoqblock.png
    :width: 282px
@@ -286,7 +283,7 @@ Parametric Objects
 
 **Properties Panel-> Object Data->QBlock Properties**
 
-After creating the QBlocker object, you can change the parameters and regenerate the mesh.
+After creating a QBlocker object, you can adjust its parameters and regenerate the mesh.
 
 .. image:: _static/img_parametric.png
    :width: 328px

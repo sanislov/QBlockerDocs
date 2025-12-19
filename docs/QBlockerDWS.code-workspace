@@ -1,10 +1,23 @@
 {
-	"folders": [
-		{
-			"path": "source"
-		}
-	],
-	"settings": {
-		"esbonio.sphinx.buildDir": "/mnt/ss2/Projects/QBlocker/QBlockerDocs_git/docs/source/_build"
-	}
+  "folders": [
+    {
+      // Point this workspace to the docs *source* folder (where conf.py lives).
+      // If this .code-workspace file sits in .../docs/, keeping "source" is fine.
+      "path": "source"
+    }
+  ],
+  "settings": {
+    // Use the venv that sits inside the 'source' folder
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "esbonio.server.pythonPath": "${workspaceFolder}/.venv/bin/python",
+
+    // Tell Esbonio/Sphinx where conf.py is (the workspace root = 'source')
+    "esbonio.sphinx.confDir": "${workspaceFolder}",
+
+    // Put the build output under 'source/_build'
+    "esbonio.sphinx.buildDir": "${workspaceFolder}/_build",
+
+    // Optional: turn on verbose logs while you verify
+    "esbonio.server.logLevel": "debug"
+  }
 }

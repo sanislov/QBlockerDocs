@@ -1,6 +1,52 @@
 Changelog
 #########
 
+v0.2.3
+======
+New features
+~~~~~~~~~~~~
+* New visual helper system for object creation.
+* Visuals now include outlines, circles, arrows, and tick marks.
+
+  - Dimension values shown in system units during creation.
+  - Object type displayed next to the mouse cursor.
+* Cylindrical objects can start from a radius base.
+* Second / top radius is now cleaner and radius-based.
+* Non-uniform bases snap with an elliptical indicator.
+* Sharp edges can be toggled on or off per object.
+* Hotkeys:
+
+  - Preferences now use proper dropdowns for hotkeys.
+  - Users can assign which QBlock objects are on the number keys.
+
+Improvements
+~~~~~~~~~~~~
+* Draw handlers are more reliable and self-clear if a tool fails.
+* Height adjustment is more stable with snapping and increments.
+* Working plane fade now scales with zoom, not world units.
+* Help overlay shows clearer hotkeys, plus a new “Toggle Visuals”.
+
+Changes
+~~~~~~~
+* Visual helpers extended from lines to arrows, ticks, and numbers.
+* Cylinder, Tube, and Capsule updated for radius-based creation.
+* Overlay line widths adapt to Blender UI scale.
+* Cylindrical objects allow 3 segments in modal tools (was 4).
+
+Fixes
+~~~~~
+* Fixed snapping, sometimes creating zero-height objects.
+* Fixed overlays sticking when a tool failed or was cancelled.
+
+Compatibility
+~~~~~~~~~~~~~
+* Fully compatible with Blender 3.6 LTS, 4.2 LTS, 4.5 LTS, and 5.0.
+
+Developer notes
+~~~~~~~~~~~~~~~
+* Code reorganized and simplified internally.
+* Added more error checks for better stability.
+
 v0.2.2
 ======
 New features

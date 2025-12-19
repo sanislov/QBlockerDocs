@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docs: build HTML",
+      "type": "process",
+      "command": "${config:python.defaultInterpreterPath}",
+      "args": ["-m", "sphinx", "-b", "html", ".", "_build/html"],
+      "options": {
+        "cwd": "${workspaceFolder}/docs/source"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "esbonio: Update Language Server",
+      "type": "process",
+      "command": "${config:python.defaultInterpreterPath}",
+      "args": [
+        "-m", "pip", "install", "--upgrade",
+        "esbonio>=0.16.5", "sphinx>=7.3", "docutils==0.20.1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/docs/source"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

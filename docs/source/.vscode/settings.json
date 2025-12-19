@@ -1,5 +1,16 @@
 {
-    "iis.configDir": "",
-    "esbonio.sphinx.confDir": "${workspaceFolder}",
-    "esbonio.sphinx.buildDir": "${workspaceFolder}/_build"
+  "python.defaultInterpreterPath": "/mnt/ssd2data/Projects/QBlocker/QBlockerDocs_git/docs/source/.venv/bin/python",
+
+  "esbonio.server.pythonPath": "/mnt/ssd2data/Projects/QBlocker/QBlockerDocs_git/docs/source/.venv/bin/python",
+  "esbonio.sphinx.confDir": "/mnt/ssd2data/Projects/QBlocker/QBlockerDocs_git/docs/source",
+  "esbonio.sphinx.buildDir": "/mnt/ssd2data/Projects/QBlocker/QBlockerDocs_git/docs/source/_build",
+
+  "esbonio.sphinx.pythonCommand": {
+    "command": [
+      "/mnt/ssd2data/Projects/QBlocker/QBlockerDocs_git/docs/source/.venv/bin/python"
+    ],
+    "cwd": "/mnt/ssd2data/Projects/QBlocker/QBlockerDocs_git/docs/source"
+  },
+
+  "esbonio.server.logLevel": "debug"
 }

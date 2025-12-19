@@ -44,7 +44,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="qblocker.html">Qblocker 0.2.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qblocker.html">Qblocker 0.2.3</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">QBlocker free v0.1.7</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="qblocker_free_changelog.html">Changelog</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#preferences">Preferences</a><ul>
@@ -68,7 +68,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#base-type">Base type</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#increment-height">Increment Height</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#origin-position">Origin position</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#mesh-alternative">Mesh alternative</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flat-mesh-variants">Flat Mesh variants</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#smooth-geometry">Smooth Geometry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#change-segments">Change Segments</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#vertices-and-edges-snap">Vertices and Edges Snap</a></li>
@@ -76,7 +76,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#change-snap-subdivision">Change Snap Subdivision</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#convert-to-qblock">Convert to QBlock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#convert-to-qobject">Convert to QObject</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#parametric-objects">Parametric Objects</a></li>
 </ul>
 </li>
@@ -118,42 +118,41 @@
 <section id="general-settings">
 <h3>General settings<a class="headerlink" href="#general-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Active mouse button: Select your preferred mouse button.</p></li>
-<li><p>Show hep text: Turn off and on the help section.</p></li>
-<li><p>Show parameters at cursor: Turn off and on the tool settings.</p></li>
-<li><p>Show orientation axis: Hide axis from view when moving mouse.</p></li>
-<li><p>Hit settings: Default value for hit filter.</p></li>
-<li><p>Colors: All tool text-related colors.</p></li>
+<li><p><strong>Active mouse button:</strong> Select your preferred mouse button.</p></li>
+<li><p><strong>Show help text:</strong> Turn off and on the help section.</p></li>
+<li><p><strong>Show parameters at cursor:</strong> Toggle tool parameters display at the mouse cursor.</p></li>
+<li><p><strong>Show orientation axis:</strong> Show or hide the orientation axis while moving the mouse.</p></li>
+<li><p><strong>Colors:</strong> Customize the colors used for tool text.</p></li>
 </ul>
 </section>
 <section id="raycast-settings">
 <h3>RayCast settings<a class="headerlink" href="#raycast-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Hit settings: Default value for hit filter.</p></li>
-<li><p>Ignore Wire and Bounds objects: Exclude object from the raycast if the viewport display is “Wire” or “Bounds”.</p></li>
+<li><p><strong>Hit settings:</strong> Set the default filter for raycast hits.</p></li>
+<li><p><strong>Ignore Wire and Bounds objects:</strong> Exclude objects shown as “Wire” or “Bounds” from raycasts.</p></li>
 </ul>
 </section>
 <section id="working-plane-settings">
 <h3>Working Plane settings<a class="headerlink" href="#working-plane-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Grid cell count: The number of grid cells drawn on view.</p></li>
-<li><p>Grid lines color: The color of the working plane grid.</p></li>
-<li><p>Align 3D cursor: Align the 3d cursor together with the Working Plane.</p></li>
+<li><p><strong>Grid cell count:</strong> The number of grid cells drawn on view.</p></li>
+<li><p><strong>Grid lines color:</strong> Color of the working plane grid.</p></li>
+<li><p><strong>Align 3D cursor:</strong> Optionally align the 3D cursor to the working plane center.</p></li>
 </ul>
 </section>
 <section id="snap-settings">
 <h3>Snap Settings<a class="headerlink" href="#snap-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Turn off snapping in height stage: When start to pull the object height, the snap will be turned off.</p></li>
-<li><p>Snap Distance: Set the minimum distance to snap a point.</p></li>
-<li><p>Dot size factor: The relative size of the default snap dot size.</p></li>
-<li><p>Colors: All the snap tool-related colors.</p></li>
+<li><p><strong>Turn off snapping in height stage:</strong> Disable snapping when adjusting object height.</p></li>
+<li><p><strong>Snap Distance:</strong> Minimum distance for snapping to occur.</p></li>
+<li><p><strong>Dot size factor:</strong> Adjust the size of snap dots.</p></li>
+<li><p><strong>Colors:</strong> Customize colors for snap indicators.</p></li>
 </ul>
 </section>
 <section id="object-settings">
 <h3>Object settings<a class="headerlink" href="#object-settings" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Default segments: Set the segment count for cylinder and sphere.</p></li>
+<li><p><strong>Default segments:</strong> Set the default number of segments for cylindrical objects.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/img_preferences5.png"><img alt="_images/img_preferences5.png" src="_images/img_preferences5.png" style="width: 481px;" />
 </a>
@@ -173,11 +172,12 @@
 <section id="place-working-plane">
 <h3>Place Working Plane<a class="headerlink" href="#place-working-plane" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>W</strong></p>
-<p>You can create an aligned working plane on the surface of the objects, and create new meshes on the grid.</p>
+<p>Create an aligned working plane on the surface of existing geometry, and use it as a grid for placing new objects.</p>
 <ul class="simple">
-<li><p>Lock working plane grid center to snap points.</p></li>
-<li><p>The plane data is saved for the addon, so creating new objects will recall the previous plane.</p></li>
-<li><p>The plane grid size matches with the Blender original grid steps.</p></li>
+<li><p>The grid center can snap to points for precise alignment.</p></li>
+<li><p>The working plane is remembered by the addon, so new objects use the last placed plane.</p></li>
+<li><p>Grid size follows Blender’s original grid step settings.</p></li>
+<li><p>If enabled in Preferences, the 3D cursor is aligned to the working plane center.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_workingplane1.gif"><img alt="_images/gif_workingplane1.gif" src="_images/gif_workingplane1.gif" style="width: 320px;" />
 </a>
@@ -187,32 +187,32 @@
 <section id="resize-working-plane">
 <h3>Resize Working Plane<a class="headerlink" href="#resize-working-plane" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Hold CTRL + W</strong></p>
-<p>When the working plane is active, hold Ctrl+W to set the grid size.
-Work with the snapping tool too.</p>
+<p>When the working plane is active, hold <strong>Ctrl + W</strong> and drag to change the grid size.
+This also works together with snapping.</p>
 </section>
 <section id="reset-the-working-plane-size">
 <h3>Reset the Working Plane size<a class="headerlink" href="#reset-the-working-plane-size" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Shift + W</strong></p>
-<p>Press Shift+W to reset the working plane grid size to the default value.</p>
+<p>Press <strong>Shift + W</strong> to reset the grid size to its default value.</p>
 <hr></section>
 </section>
 <section id="create-objects">
 <h2>Create Objects<a class="headerlink" href="#create-objects" title="Link to this heading"></a></h2>
 <p>Object List:</p>
 <ul class="simple">
-<li><p><strong>Plane/Cube</strong> : Simple cube and plane object.</p></li>
+<li><p><strong>Plane / Cube</strong> - Standard cube or a flat plane.</p></li>
 <li><p><strong>CornerCube</strong> : Simple cube but the origin is positioned in the corner.</p></li>
-<li><p><strong>Circle/Cylinder</strong> : Simple Cylinder and Circle object.</p></li>
-<li><p><strong>Sphere</strong> : Simple Sphere.</p></li>
-<li><p><strong>SphereCube</strong> : Spherical subdivided cube object with evenly distributed segments.</p></li>
+<li><p><strong>Circle / Cylinder</strong> - Cylinder or flat circle.</p></li>
+<li><p><strong>Sphere</strong> - Standard UV sphere.</p></li>
+<li><p><strong>SphereCube</strong> - Subdivided cube reshaped into a sphere, with evenly distributed segments.</p></li>
 </ul>
 <section id="orientation">
 <h3>Orientation<a class="headerlink" href="#orientation" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Q</strong></p>
-<p>You can change the alignment calculation of the objects.</p>
+<p>Change the axis alignment of newly created objects.</p>
 <ul class="simple">
-<li><p><strong>Axis align:</strong> The object rotation is similar to the blender’s original world rotation.</p></li>
-<li><p><strong>Oriented align:</strong> If the target is an object, the rotation is calculated from the target polygon’s smallest bounding box.</p></li>
+<li><p><strong>Axis align:</strong> Aligns the object rotation to Blender’s global axes.</p></li>
+<li><p><strong>Oriented align:</strong> If the target is an object, rotation is based on the smallest bounding box of the target polygon.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_alignments.gif"><img alt="_images/gif_alignments.gif" src="_images/gif_alignments.gif" style="width: 320px;" />
 </a>
@@ -221,15 +221,15 @@ Work with the snapping tool too.</p>
 <h3>Hit filter<a class="headerlink" href="#hit-filter" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>E</strong></p>
 <ul class="simple">
-<li><p>All: Hit the closest object or grid under the mouse.</p></li>
-<li><p>Front Grid: Hit surfaces only if it is in front of the grid.</p></li>
-<li><p>Grid Only: The grid surface only.</p></li>
+<li><p>All: Hits the closest surface or grid under the mouse.</p></li>
+<li><p>Front Grid: Only hits surfaces in front of the grid.</p></li>
+<li><p>Grid Only: Only the working plane grid is hit.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_ignore_grid.gif"><img alt="_images/gif_ignore_grid.gif" src="_images/gif_ignore_grid.gif" style="width: 320px;" />
 </a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When the Front Grid filter is active, and the mesh surface lying on the grid, the tool will calculate on the grid.</p>
+<p>With <strong>Front Grid</strong>, if a surface lies directly on the grid, the tool will hit the grid instead of the surface.</p>
 </div>
 </section>
 <section id="base-type">
@@ -258,33 +258,28 @@ Work with the snapping tool too.</p>
 <section id="increment-height">
 <h3>Increment Height<a class="headerlink" href="#increment-height" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Hold Shift</strong></p>
-<p>You can force the height value to increment by the grid step.</p>
+<p>Force the object’s height to increase in grid step increments.</p>
 <a class="reference internal image-reference" href="_images/gif_increment.gif"><img alt="_images/gif_increment.gif" src="_images/gif_increment.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="origin-position">
 <h3>Origin position<a class="headerlink" href="#origin-position" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>O</strong></p>
-<p>You can switch ground or centered origin on the fly.</p>
+<p>Switch the object origin between ground-based and centered placement.</p>
 <a class="reference internal image-reference" href="_images/gif_centered.gif"><img alt="_images/gif_centered.gif" src="_images/gif_centered.gif" style="width: 320px;" />
 </a>
 </section>
-<section id="mesh-alternative">
-<h3>Mesh alternative<a class="headerlink" href="#mesh-alternative" title="Link to this heading"></a></h3>
+<section id="flat-mesh-variants">
+<h3>Flat Mesh variants<a class="headerlink" href="#flat-mesh-variants" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>H</strong></p>
-<p>In Cube, CornerCube and Cylinder operator you can switch mesh type.</p>
-<ul class="simple">
-<li><p>Plane &lt;-&gt; Cube</p></li>
-<li><p>Corner Plane &lt;-&gt; CornerCube</p></li>
-<li><p>Circle &lt;-&gt; Cylinder</p></li>
-</ul>
+<p>Quickly toggle between flat and solid mesh variants.</p>
 <a class="reference internal image-reference" href="_images/gif_flat.gif"><img alt="_images/gif_flat.gif" src="_images/gif_flat.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="smooth-geometry">
 <h3>Smooth Geometry<a class="headerlink" href="#smooth-geometry" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>D</strong></p>
-<p>You can toggle the smoothness of the Cylinder and Sphere.</p>
+<p>Toggle smooth shading on supported objects.</p>
 <a class="reference internal image-reference" href="_images/gif_smooth.gif"><img alt="_images/gif_smooth.gif" src="_images/gif_smooth.gif" style="width: 320px;" />
 </a>
 </section>
@@ -295,10 +290,10 @@ Work with the snapping tool too.</p>
 <li><p><strong>Hold S + Mouse Wheel Up/Down</strong> ,</p></li>
 <li><p><strong>Hold S + Mouse move left/right</strong></p></li>
 </ul>
-<p>You can change the Cylinder/Circle and Sphere segments by holding the S key and:</p>
+<p>Adjust the segment count of radial objects (e.g., cylinder, sphere).</p>
 <ul class="simple">
 <li><p>Move your mouse left and right.</p></li>
-<li><p>scroll with the mouse wheel.</p></li>
+<li><p>Scroll with the mouse wheel.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_segments.gif"><img alt="_images/gif_segments.gif" src="_images/gif_segments.gif" style="width: 320px;" />
 </a>
@@ -306,14 +301,14 @@ Work with the snapping tool too.</p>
 <section id="vertices-and-edges-snap">
 <h3>Vertices and Edges Snap<a class="headerlink" href="#vertices-and-edges-snap" title="Link to this heading"></a></h3>
 <p>Hotkey: <strong>Y, Z</strong></p>
-<p>Calculate the snapable point on the polygon vertices and edges, based on the snap division.</p>
+<p>Snap to vertices or edges of polygons, based on the current snap division.</p>
 <a class="reference internal image-reference" href="_images/gif_snap_base.gif"><img alt="_images/gif_snap_base.gif" src="_images/gif_snap_base.gif" style="width: 320px;" />
 </a>
 </section>
 <section id="oriented-grid-snap">
 <h3>Oriented Grid Snap<a class="headerlink" href="#oriented-grid-snap" title="Link to this heading"></a></h3>
 <p>Hotkeys: <strong>X</strong></p>
-<p>The oriented bounding box will calculate the smallest rotation so your polygon aligns perfectly with the surface.</p>
+<p>Align polygons to surfaces using the smallest possible rotation of their oriented bounding box.</p>
 <a class="reference internal image-reference" href="_images/gif_snap_orient.gif"><img alt="_images/gif_snap_orient.gif" src="_images/gif_snap_orient.gif" style="width: 320px;" />
 </a>
 </section>
@@ -324,27 +319,27 @@ Work with the snapping tool too.</p>
 <li><p><strong>Hold C + Mouse Wheel Up/Down</strong> ,</p></li>
 <li><p><strong>Hold C + Mouse move left/right</strong></p></li>
 </ul>
-<p>You can change the subdivision for snapping:</p>
+<p>Change the snap subdivision level:</p>
 <ul class="simple">
-<li><p>With a simple snap it will multiply the snap points on the edges.</p></li>
-<li><p>With oriented snap it will increase the subdivision of the grid.</p></li>
+<li><p>For simple snap, it multiplies snap points along edges.</p></li>
+<li><p>For oriented snap, it increases the grid’s subdivision.</p></li>
 </ul>
 <a class="reference internal image-reference" href="_images/gif_snap_segments.gif"><img alt="_images/gif_snap_segments.gif" src="_images/gif_snap_segments.gif" style="width: 320px;" />
 </a>
 <hr></section>
 </section>
-<section id="convert-to-qblock">
-<h2>Convert to QBlock<a class="headerlink" href="#convert-to-qblock" title="Link to this heading"></a></h2>
+<section id="convert-to-qobject">
+<h2>Convert to QObject<a class="headerlink" href="#convert-to-qobject" title="Link to this heading"></a></h2>
 <p><strong>Add -&gt; Convert to QBlock</strong></p>
-<p>With this tool, you can turn any object into QBlock.
-The tool will calculate the mesh parameters from the source mesh volume.</p>
+<p>This operator converts any mesh object into a QObject.
+The tool calculates QObject parameters based on the volume of the source mesh.</p>
 <a class="reference internal image-reference" href="_images/img_turnintoqblock.png"><img alt="_images/img_turnintoqblock.png" src="_images/img_turnintoqblock.png" style="width: 282px;" />
 </a>
 <hr></section>
 <section id="parametric-objects">
 <h2>Parametric Objects<a class="headerlink" href="#parametric-objects" title="Link to this heading"></a></h2>
 <p><strong>Properties Panel-&gt; Object Data-&gt;QBlock Properties</strong></p>
-<p>After creating the QBlocker object, you can change the parameters and regenerate the mesh.</p>
+<p>After creating a QBlocker object, you can adjust its parameters and regenerate the mesh.</p>
 <a class="reference internal image-reference" href="_images/img_parametric.png"><img alt="_images/img_parametric.png" src="_images/img_parametric.png" style="width: 328px;" />
 </a>
 <div class="admonition note">
